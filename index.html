@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rome 2026 — Guide de voyage</title>
+<meta name="description" content="Guide de voyage Rome 2026 — 5 jours d'itinéraires détaillés : Borghese, Rome antique, Caravage & baroque, Vatican, Trastevere.">
+<style>
+/* ============================================================
+   TOKENS — Travertin · terre de Sienne · bronze romain
+   ============================================================ */
+:root {
+  --bg:          #f5efe0;
+  --bg-soft:     #faf5e7;
+  --bg-elev:     #fffdf5;
+  --ink:         #1a1410;
+  --ink-med:     #4a3f32;
+  --ink-soft:    #6b5e4a;
+  --ink-faint:   #9a8a70;
+  --accent:      #8b2e1f;   /* rouge pompéien */
+  --accent-deep: #6a1f14;
+  --bronze:      #8a6a35;
+  --gold:        #b08b3b;
+  --rule:        #d8c9a5;
+  --rule-soft:   #e6dcc1;
+  --hl:          #f6e29a;
+
+  --f-display: 'Didot', 'Bodoni 72', 'Bodoni Moda', 'GFS Didot', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --f-serif:   'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', Georgia, serif;
+  --f-sans:    'Optima', 'Avenir Next', 'Avenir', 'Trebuchet MS', 'Helvetica Neue', sans-serif;
+
+  --w-wide: 1100px;
+  --w-read: 720px;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-serif);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-image:
+    radial-gradient(ellipse at top left, rgba(139, 46, 31, 0.04), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(138, 106, 53, 0.04), transparent 50%);
+  background-attachment: fixed;
+}
+
+p { margin: 0 0 1em; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; transition: color .15s; }
+a:hover { color: var(--accent-deep); }
+
+/* Selection */
+::selection { background: var(--hl); color: var(--ink); }
+
+/* ============================================================
+   NAV — sticky
+   ============================================================ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245, 239, 224, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-inner {
+  max-width: var(--w-wide);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.nav-brand {
+  font-family: var(--f-display);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  text-transform: uppercase;
+  border: none;
+}
+.nav-brand:hover { color: var(--accent); }
+.nav-days {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.nav-day {
+  font-family: var(--f-sans);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-med);
+  padding: 6px 12px;
+  border: none;
+  border-radius: 2px;
+  transition: all .15s;
+}
+.nav-day:hover,
+.nav-day.active {
+  background: var(--ink);
+  color: var(--bg-soft);
+}
+.nav-search {
+  position: relative;
+}
+.nav-search input {
+  font-family: var(--f-sans);
+  font-size: 13px;
+  background: var(--bg-soft);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 6px 10px 6px 28px;
+  width: 180px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color .15s, width .2s;
+}
+.nav-search input:focus {
+  border-color: var(--accent);
+  width: 240px;
+}
+.nav-search::before {
+  content: '⌕';
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-52%);
+  color: var(--ink-faint);
+  font-size: 16px;
+  pointer-events: none;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  max-width: var(--w-wide);
+  margin: 0 auto;
+  padding: 100px 24px 60px;
+  text-align: center;
+  position: relative;
+}
+.hero-eyebrow {
+  font-family: var(--f-sans);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '·';
+  margin: 0 14px;
+  color: var(--rule);
+}
+.hero-title {
+  font-family: var(--f-display);
+  font-size: clamp(56px, 12vw, 140px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-year {
+  font-family: var(--f-display);
+  font-size: clamp(24px, 4vw, 40px);
+  font-style: italic;
+  color: var(--bronze);
+  margin-top: 10px;
+  letter-spacing: 0.08em;
+}
+.hero-lede {
+  font-family: var(--f-serif);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink-med);
+  max-width: 620px;
+  margin: 44px auto 0;
+}
+.hero-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 36px 0 0;
+  color: var(--gold);
+}
+.hero-rule::before,
+.hero-rule::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ============================================================
+   TOC — overview cards
+   ============================================================ */
+.toc {
+  max-width: var(--w-wide);
+  margin: 0 auto;
+  padding: 20px 24px 80px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+.toc-card {
+  display: block;
+  border: 1px solid var(--rule);
+  background: var(--bg-soft);
+  padding: 24px 20px;
+  text-align: left;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.toc-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s;
+}
+.toc-card:hover {
+  background: var(--bg-elev);
+  border-color: var(--accent);
+}
+.toc-card:hover::before { transform: scaleX(1); }
+.toc-card-num {
+  font-family: var(--f-display);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--accent);
+  font-style: italic;
+  margin-bottom: 14px;
+}
+.toc-card-label {
+  font-family: var(--f-sans);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 6px;
+}
+.toc-card-title {
+  font-family: var(--f-display);
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--ink);
+  font-style: italic;
+}
+
+/* ============================================================
+   DAY SECTIONS
+   ============================================================ */
+main {
+  max-width: var(--w-wide);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.day {
+  padding: 80px 0 40px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 72px;
+}
+.day:first-of-type { border-top: none; }
+
+.day-head {
+  max-width: var(--w-read);
+  margin: 0 auto 60px;
+  text-align: center;
+}
+.day-num {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.day-num::before { content: '— '; }
+.day-num::after  { content: ' —'; }
+.day-title {
+  font-family: var(--f-display);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0 0 16px;
+  letter-spacing: -0.01em;
+}
+.day-subtitle {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--bronze);
+  line-height: 1.35;
+  margin: 0 0 28px;
+}
+.day-intro {
+  font-family: var(--f-serif);
+  font-size: 17px;
+  line-height: 1.72;
+  color: var(--ink-med);
+  text-align: left;
+}
+
+/* ============================================================
+   STOPS
+   ============================================================ */
+.stops {
+  max-width: var(--w-read);
+  margin: 0 auto;
+}
+.stop {
+  margin: 0 0 64px;
+  padding: 0;
+  scroll-margin-top: 80px;
+}
+.stop-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.stop-num {
+  font-family: var(--f-display);
+  font-size: 38px;
+  font-style: italic;
+  line-height: 1;
+  color: var(--accent);
+  flex-shrink: 0;
+  min-width: 44px;
+}
+.stop-title {
+  font-family: var(--f-display);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0;
+}
+.stop-intro {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-med);
+}
+.stop-intro p { margin-bottom: 1em; }
+
+/* Works section */
+.works-label {
+  font-family: var(--f-sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 28px 0 18px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+  text-align: center;
+}
+
+.work {
+  margin-bottom: 28px;
+  padding-left: 20px;
+  border-left: 2px solid var(--rule);
+  transition: border-color .2s;
+}
+.work:hover { border-color: var(--gold); }
+.work-title {
+  font-family: var(--f-display);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.work-title em {
+  font-style: italic;
+  color: var(--accent-deep);
+}
+.work-artist {
+  font-family: var(--f-sans);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  display: block;
+  margin-bottom: 4px;
+}
+.work-body {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--ink-med);
+}
+
+/* ============================================================
+   PRACTICAL BOX
+   ============================================================ */
+.practical {
+  max-width: var(--w-read);
+  margin: 40px auto 0;
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  padding: 32px 36px;
+}
+.practical-title {
+  font-family: var(--f-sans);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.practical h4 {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 20px 0 10px;
+}
+.practical h4:first-of-type { margin-top: 0; }
+.practical ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.practical li {
+  position: relative;
+  padding: 6px 0 6px 22px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-med);
+  border-bottom: 1px dotted var(--rule-soft);
+}
+.practical li:last-child { border-bottom: none; }
+.practical li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  max-width: var(--w-wide);
+  margin: 80px auto 0;
+  padding: 40px 24px 60px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+  font-family: var(--f-sans);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+footer .mark {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--bronze);
+  display: block;
+  margin-top: 10px;
+}
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+.to-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  background: var(--ink);
+  color: var(--bg-soft);
+  border: none;
+  border-radius: 50%;
+  font-family: var(--f-display);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s, background .15s;
+  z-index: 90;
+  box-shadow: 0 4px 16px rgba(26, 20, 16, 0.15);
+}
+.to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.to-top:hover { background: var(--accent); transform: translateY(-2px); }
+
+/* ============================================================
+   SEARCH — match highlighting & hiding
+   ============================================================ */
+mark.hl {
+  background: var(--hl);
+  color: var(--ink);
+  padding: 0 2px;
+  border-radius: 1px;
+}
+.stop.filtered-out,
+.day.filtered-out {
+  display: none;
+}
+.search-status {
+  max-width: var(--w-read);
+  margin: 20px auto;
+  padding: 16px;
+  text-align: center;
+  font-family: var(--f-sans);
+  font-size: 13px;
+  color: var(--ink-soft);
+  background: var(--bg-soft);
+  border: 1px dashed var(--rule);
+  display: none;
+}
+.search-status.visible { display: block; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .hero { padding: 60px 20px 40px; }
+  .nav-inner { padding: 10px 16px; gap: 12px; }
+  .nav-brand { font-size: 16px; }
+  .nav-day { padding: 5px 9px; font-size: 11px; }
+  .nav-search input { width: 120px; }
+  .nav-search input:focus { width: 160px; }
+  main { padding: 0 18px; }
+  .day { padding: 56px 0 28px; }
+  .day-head { margin-bottom: 40px; }
+  .stop { margin-bottom: 48px; }
+  .stop-head { flex-direction: column; gap: 4px; align-items: flex-start; }
+  .stop-num { font-size: 32px; }
+  .stop-title { font-size: 24px; }
+  .practical { padding: 24px 20px; }
+  .to-top { bottom: 16px; right: 16px; width: 38px; height: 38px; font-size: 17px; }
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print {
+  body { background: white; color: black; font-size: 11pt; }
+  .nav, .to-top, .nav-search, .search-status { display: none !important; }
+  .hero { padding: 20px 0; }
+  .hero-title { font-size: 36pt; }
+  .day { page-break-before: always; padding: 20px 0; border: none; }
+  .day:first-of-type { page-break-before: avoid; }
+  .stop { page-break-inside: avoid; }
+  .work { page-break-inside: avoid; }
+  .practical { page-break-inside: avoid; background: #f5f5f5; }
+  a { color: black; }
+  .toc { page-break-after: always; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">Rome · MMXXVI</a>
+    <div class="nav-days">
+      <a href="#jour-1" class="nav-day" data-day="1">Jour I</a>
+      <a href="#jour-2" class="nav-day" data-day="2">Jour II</a>
+      <a href="#jour-3" class="nav-day" data-day="3">Jour III</a>
+      <a href="#jour-4" class="nav-day" data-day="4">Jour IV</a>
+      <a href="#jour-5" class="nav-day" data-day="5">Jour V</a>
+    </div>
+    <div class="nav-search">
+      <input type="search" id="search" placeholder="Rechercher…" aria-label="Rechercher dans le guide">
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-eyebrow">Carnet de voyage</div>
+  <h1 class="hero-title">Rom<em>a</em></h1>
+  <div class="hero-year">Anno Domini MMXXVI</div>
+  <p class="hero-lede">
+    Cinq journées à travers la Ville éternelle — de la Villa Borghèse aux ruines impériales,
+    des Caravage cachés aux chefs-d'œuvre du Vatican, jusqu'aux mosaïques et aux hauteurs
+    silencieuses de Trastevere.
+  </p>
+  <div class="hero-rule"></div>
+</header>
+
+<!-- ============ TOC ============ -->
+<section class="toc">
+  <div class="toc-grid">
+    <a href="#jour-1" class="toc-card">
+      <div class="toc-card-num">I</div>
+      <div class="toc-card-label">Jour I</div>
+      <div class="toc-card-title">Villa Borghese &amp; néoclassicisme</div>
+    </a>
+    <a href="#jour-2" class="toc-card">
+      <div class="toc-card-num">II</div>
+      <div class="toc-card-label">Jour II</div>
+      <div class="toc-card-title">Rome antique &amp; Michel-Ange</div>
+    </a>
+    <a href="#jour-3" class="toc-card">
+      <div class="toc-card-num">III</div>
+      <div class="toc-card-label">Jour III</div>
+      <div class="toc-card-title">Caravage &amp; splendeur baroque</div>
+    </a>
+    <a href="#jour-4" class="toc-card">
+      <div class="toc-card-num">IV</div>
+      <div class="toc-card-label">Jour IV</div>
+      <div class="toc-card-title">Vatican &amp; grandeur spirituelle</div>
+    </a>
+    <a href="#jour-5" class="toc-card">
+      <div class="toc-card-num">V</div>
+      <div class="toc-card-label">Jour V</div>
+      <div class="toc-card-title">Trastevere &amp; Janicule</div>
+    </a>
+  </div>
+</section>
+
+<div class="search-status" id="search-status"></div>
+
+<!-- ============ MAIN ============ -->
+<main>
+
+<!-- ======================================================= -->
+<!-- JOUR 1                                                   -->
+<!-- ======================================================= -->
+<section class="day" id="jour-1" data-day="1">
+  <div class="day-head">
+    <div class="day-num">Jour I</div>
+    <h2 class="day-title">Villa Borghese</h2>
+    <p class="day-subtitle">Entre élégance néoclassique, panoramas et chefs-d'œuvre</p>
+    <p class="day-intro">
+      Cette première journée romaine est idéale pour entrer dans la ville avec douceur.
+      Le parcours commence dans l'atmosphère singulière du Canova Tadolini Café-Musée, passe
+      par l'un des lieux les plus photographiés de Rome, les escaliers de la Trinité-des-Monts,
+      puis gagne les hauteurs du Pincio avant de redescendre vers la monumentale Piazza del
+      Popolo. La journée se termine dans l'un des musées les plus raffinés de la capitale, la
+      Galerie Borghese, où sculptures antiques, chefs-d'œuvre baroques et peinture de la
+      Renaissance se répondent dans un cadre exceptionnel.
+    </p>
+  </div>
+
+  <div class="stops">
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">1</div>
+        <h3 class="stop-title">Canova Tadolini Café-Musée</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Installé Via del Babuino, dans une rue historique très liée au monde des artistes et des voyageurs du Grand Tour, le Canova Tadolini est un lieu unique à Rome. À la fois café, restaurant et ancien atelier de sculpture, il conserve l'esprit de l'époque où les artistes travaillaient au milieu des plâtres, des modèles et des commandes prestigieuses. L'atelier fut lié à Antonio Canova, figure majeure du néoclassicisme italien, avant d'être confié à son élève Adamo Tadolini au début du XIX<sup>e</sup> siècle.</p>
+        <p>On y trouve aujourd'hui une atmosphère très particulière : celle d'un salon artistique figé entre musée et lieu de vie, où l'on peut prendre un café entouré d'œuvres monumentales.</p>
+      </div>
+
+      <div class="works-label">Œuvres &amp; éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">Les bustes, modèles en plâtre et figures d'atelier</h4>
+        <div class="work-body">
+          L'intérêt principal du Canova Tadolini ne repose pas sur une seule œuvre mondialement célèbre, mais sur l'ensemble du décor sculpté. Bustes, figures féminines, portraits et modèles préparatoires donnent à voir le travail d'un atelier de sculpture au XIX<sup>e</sup> siècle. Ce qui frappe, c'est la proximité avec les œuvres : ici, elles ne sont pas isolées dans un parcours muséal strict, mais intégrées à l'espace.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">L'héritage de Canova et d'Adamo Tadolini</h4>
+        <div class="work-body">
+          Même si toutes les sculptures présentes ne sont pas directement de Canova, le lieu porte profondément son influence. Le néoclassicisme y apparaît dans l'idéalisation des visages, la douceur du modelé et la recherche d'une beauté inspirée de l'Antiquité. Adamo Tadolini, élève puis héritier artistique de Canova, prolonge cette tradition tout en l'adaptant à son temps.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">2</div>
+        <h3 class="stop-title">Escaliers de la Trinité-des-Monts</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Les escaliers de la Trinité-des-Monts, souvent appelés <em>Spanish Steps</em>, constituent l'un des ensembles urbains les plus célèbres de Rome. Construits au XVIII<sup>e</sup> siècle, ils relient la Piazza di Spagna à l'église de Trinità dei Monti, créant une mise en scène spectaculaire entre ville basse et ville haute.</p>
+        <p>Leur réussite tient autant à leur fonction qu'à leur élégance architecturale : les volées d'escaliers, les paliers, les courbes et les ouvertures visuelles donnent au lieu un rythme théâtral. Plus qu'un simple passage, c'est un espace de représentation, de promenade et d'observation, qui a fasciné pendant des siècles artistes, écrivains et voyageurs.</p>
+      </div>
+
+      <div class="works-label">Œuvres &amp; éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">L'ensemble monumental de l'escalier</h4>
+        <div class="work-body">
+          L'« œuvre » principale est ici l'escalier lui-même. Sa composition en terrasses et en lignes souples crée un effet cinématographique. Il faut prendre le temps de l'observer depuis plusieurs points de vue : de face depuis la place, depuis les premiers degrés, puis depuis le sommet.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">L'église de la Trinité-des-Monts</h4>
+        <div class="work-body">
+          Au sommet, l'église prolonge la dimension symbolique du lieu. Sa façade sobre contraste avec l'animation de la place et ajoute une verticalité spirituelle à l'ensemble.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La Barcaccia, au pied des escaliers</h4>
+        <span class="work-artist">Pietro &amp; Gian Lorenzo Bernini</span>
+        <div class="work-body">
+          Au bas de l'escalier se trouve la fontaine de la Barcaccia. Cette fontaine en forme de barque à demi-immergée est une œuvre baroque particulièrement poétique. Plutôt que de jaillir avec force, l'eau semble s'écouler doucement, ce qui lui donne une grâce discrète. Elle dialogue parfaitement avec l'élan vertical de l'escalier.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">3</div>
+        <h3 class="stop-title">Terrasse du Pincio</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La terrasse du Pincio est l'un des plus beaux belvédères de Rome. Située au bord de la Villa Borghese, elle offre une vue célèbre sur les toits de la ville, la coupole de Saint-Pierre au loin et la grande ouverture de la Piazza del Popolo. Ce lieu n'est pas seulement un point de vue ; il fait partie de l'art de vivre romain.</p>
+        <p>L'intérêt du Pincio vient du contraste entre la sérénité du jardin et l'ampleur du panorama urbain. C'est un lieu de respiration, très utile dans un itinéraire dense, et un passage presque naturel entre la Place d'Espagne et la Piazza del Popolo.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">Le panorama sur Rome</h4>
+        <div class="work-body">
+          L'expérience principale est celle de la vue. Depuis la terrasse, la composition de la ville apparaît avec une clarté remarquable : places, coupoles, axes monumentaux et masses végétales se répondent. C'est l'un des meilleurs endroits pour comprendre Rome comme paysage.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La descente vers Piazza del Popolo</h4>
+        <div class="work-body">
+          La liaison visuelle entre la terrasse et la place est particulièrement réussie. Le regard suit les lignes urbaines jusqu'à la grande place monumentale, ce qui donne une belle lecture de l'urbanisme romain.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">4</div>
+        <h3 class="stop-title">Piazza del Popolo &amp; Santa Maria del Popolo</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La Piazza del Popolo est l'une des grandes portes symboliques de Rome. Pendant longtemps, elle a constitué un point d'entrée majeur dans la ville pour les voyageurs arrivant du nord. Son aménagement monumental lui donne une force particulière : vaste espace ouvert, obélisque central, fontaines, églises jumelles en perspective, et ouverture spectaculaire vers les collines et les grandes avenues romaines.</p>
+        <p>Adossée à la place, la basilique Santa Maria del Popolo est l'un des lieux les plus importants de la journée d'un point de vue artistique. Derrière une apparence relativement sobre se cache une richesse exceptionnelle : chapelles décorées, peinture de la Renaissance, sculpture, architecture et surtout plusieurs œuvres majeures du Caravage et de Raphaël.</p>
+      </div>
+
+      <div class="works-label">Sur la place</div>
+
+      <div class="work">
+        <h4 class="work-title">L'obélisque central</h4>
+        <div class="work-body">
+          L'obélisque donne à la place son axe visuel majeur. Héritage de l'Antiquité réemployé dans la Rome papale, il rappelle à quel point la ville s'est construite par superposition de périodes historiques.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Les fontaines et la composition d'ensemble</h4>
+        <div class="work-body">
+          L'intérêt de la place réside dans l'équilibre entre architecture, sculpture et circulation. Les fontaines animent les extrémités du décor et renforcent l'effet de monumentalité.
+        </div>
+      </div>
+
+      <div class="works-label">Dans la basilique</div>
+
+      <div class="work">
+        <span class="work-artist">Le Caravage</span>
+        <h4 class="work-title"><em>La Conversion de saint Paul</em></h4>
+        <div class="work-body">
+          Dans la chapelle Cerasi. Le tableau montre le moment où Saul, futur saint Paul, est renversé et bouleversé par l'expérience divine. Le Caravage choisit une composition saisissante : le cheval occupe une place immense, tandis que Paul gît au sol, bras ouverts, dans une position d'abandon total. La scène n'a rien d'un triomphe spectaculaire ; elle est au contraire intime, presque silencieuse, ce qui renforce sa puissance spirituelle.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Le Caravage</span>
+        <h4 class="work-title"><em>La Crucifixion de saint Pierre</em></h4>
+        <div class="work-body">
+          Également dans la chapelle Cerasi, cette toile dialogue avec la précédente. Pierre y est représenté au moment où il est hissé sur la croix, la tête en bas, selon la tradition. Le Caravage insiste sur l'effort physique des bourreaux, sur le poids du corps et sur la brutalité concrète de l'événement. La sainteté n'est pas idéalisée : elle passe par la souffrance, la chair, la gravité du geste.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Raphaël</span>
+        <h4 class="work-title">Chapelle Chigi</h4>
+        <div class="work-body">
+          La chapelle Chigi, conçue pour le banquier Agostino Chigi, est l'un des espaces les plus raffinés de la basilique. Raphaël en a conçu le programme général, dans un esprit où harmonie, géométrie et élévation spirituelle se rejoignent. Elle offre une expérience différente de celle du Caravage : ici, l'ordre, l'équilibre et la beauté idéale priment sur le drame.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">5</div>
+        <h3 class="stop-title">Villa Borghese</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La Villa Borghese est à la fois un parc, un lieu de promenade aristocratique et un écrin culturel majeur de Rome. Créée à l'origine comme domaine de plaisance pour la famille Borghese, elle combine jardins, allées, vues dégagées et bâtiments culturels. Son rôle dans cette journée est précieux : elle offre une transition entre le rythme urbain du centre et l'expérience plus contemplative du musée.</p>
+        <p>Parcourir la Villa Borghese, c'est entrer dans une autre temporalité. Le bruit de la ville s'éloigne, les perspectives s'ouvrent, et la présence de la nature prépare très bien à la visite de la galerie.</p>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">6</div>
+        <h3 class="stop-title">Galerie Borghese</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La Galerie Borghese est l'un des musées les plus prestigieux de Rome et l'un des plus beaux musées d'Europe pour comprendre le dialogue entre sculpture, peinture et décor intérieur. Installée dans la villa du cardinal Scipione Borghese, grand collectionneur et neveu du pape Paul V, elle reflète le goût d'un homme qui voulait réunir ce que son temps produisait de plus remarquable.</p>
+        <p>La visite est marquante pour deux raisons. D'abord parce que les salles elles-mêmes sont somptueuses : plafonds, marbres, ornements et disposition des œuvres participent à l'expérience. Ensuite parce que certaines sculptures du Bernin comptent parmi les plus impressionnantes de toute l'histoire de l'art occidental.</p>
+      </div>
+
+      <div class="works-label">Œuvres clés à voir</div>
+
+      <div class="work">
+        <span class="work-artist">Gian Lorenzo Bernini</span>
+        <h4 class="work-title"><em>Apollon et Daphné</em></h4>
+        <div class="work-body">
+          L'un des sommets absolus de la galerie. Bernin y représente l'instant précis où Daphné, poursuivie par Apollon, commence à se transformer en laurier pour lui échapper. Le marbre semble perdre sa rigidité : les doigts deviennent des feuilles, les pieds s'enracinent, le mouvement traverse toute la composition. L'œuvre se découvre idéalement en tournant autour d'elle, car chaque angle révèle une étape de la métamorphose.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Gian Lorenzo Bernini</span>
+        <h4 class="work-title"><em>L'Enlèvement de Proserpine</em></h4>
+        <div class="work-body">
+          Bernin montre Pluton emportant Proserpine dans un élan de violence et de désespoir. Le contraste entre la puissance du dieu et la résistance de la jeune femme donne à l'œuvre une tension extrême. Le détail le plus célèbre est la main de Pluton qui semble s'enfoncer dans la chair de Proserpine : un prodige technique qui donne au marbre une souplesse inattendue.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Gian Lorenzo Bernini</span>
+        <h4 class="work-title"><em>David</em></h4>
+        <div class="work-body">
+          Ici, Bernin rompt avec la tradition plus stable de la sculpture renaissante pour représenter David en pleine action, au moment où il s'apprête à lancer sa pierre. Le corps est tordu, concentré, entièrement engagé dans l'effort. Le spectateur n'observe plus une figure idéale et calme, mais un corps saisi dans le mouvement.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Gian Lorenzo Bernini</span>
+        <h4 class="work-title"><em>Énée, Anchise et Ascagne</em></h4>
+        <div class="work-body">
+          Cette sculpture illustre la fuite d'Énée portant son père Anchise et guidant son fils Ascagne. Le sujet permet à Bernin, encore très jeune, de représenter trois générations en un seul groupe. L'œuvre est fascinante parce qu'elle combine héroïsme, piété familiale et sens du mouvement ascendant.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Antonio Canova</span>
+        <h4 class="work-title"><em>Pauline Borghèse en Vénus Victrix</em></h4>
+        <div class="work-body">
+          Pauline Borghèse allongée avec une grâce étudiée, sous les traits de Vénus victorieuse. Canova y déploie tout l'idéal néoclassique : surfaces lisses, beauté calme, élégance du contour, perfection presque abstraite du corps. Là où Bernin cherche le drame et la métamorphose, Canova recherche l'équilibre et l'idéalisation. La comparaison entre les deux artistes, dans un même musée, est particulièrement enrichissante.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Caravage</span>
+        <h4 class="work-title"><em>Jeune Bacchus malade</em></h4>
+        <div class="work-body">
+          Dans cette toile troublante, Caravage détourne le thème traditionnel du Bacchus triomphant pour en faire une figure presque maladive, au teint pâle et au regard ambigu. L'œuvre est souvent lue comme un autoportrait indirect. Elle montre déjà la capacité du peintre à mêler réalisme, malaise et intensité psychologique.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Caravage</span>
+        <h4 class="work-title"><em>Saint Jérôme écrivant</em></h4>
+        <div class="work-body">
+          L'un des grands moments de concentration silencieuse de la galerie. Le saint, absorbé dans son travail, apparaît dans un espace dépouillé où la lumière sculpte le corps, la table et les objets essentiels. Le rouge du drapé, la peau vieillissante et le crâne créent une méditation puissante sur le temps, le savoir et la mort.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Raphaël</span>
+        <h4 class="work-title"><em>La Dame à la licorne</em></h4>
+        <div class="work-body">
+          Ce portrait délicat est souvent admiré pour sa grâce sereine. La jeune femme, représentée avec une licorne symbolique, incarne une forme de pureté et d'harmonie propre à Raphaël. Contrairement aux tensions du baroque, tout repose ici sur l'équilibre, la clarté et la douceur de la présence humaine.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Titien</span>
+        <h4 class="work-title"><em>L'Amour sacré et l'Amour profane</em></h4>
+        <div class="work-body">
+          L'une des peintures les plus célèbres de la galerie. Le tableau met en scène deux figures féminines souvent interprétées comme deux formes d'amour, dans une composition riche en symboles. Sa beauté vient autant de la subtilité du sujet que de la somptuosité colorée propre à Titien. Plus on l'observe, plus il semble mystérieux.
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ======================================================= -->
+<!-- JOUR 2                                                   -->
+<!-- ======================================================= -->
+<section class="day" id="jour-2" data-day="2">
+  <div class="day-head">
+    <div class="day-num">Jour II</div>
+    <h2 class="day-title">Rome antique</h2>
+    <p class="day-subtitle">Entre ruines impériales, Michel-Ange et églises cachées</p>
+    <p class="day-intro">
+      Cette deuxième journée plonge dans la Rome la plus monumentale et la plus historique. Elle
+      traverse les vestiges du pouvoir antique avec le Forum romain, le Mont Palatin, la vue sur
+      les Forums impériaux et le Colisée, avant de rejoindre deux pôles majeurs de la Rome civique
+      et moderne : le Capitole et le Vittoriano. Mais cette journée ne se limite pas à l'Antiquité.
+      Elle se prolonge dans deux lieux religieux fascinants, San Clemente et San Pietro in Vincoli,
+      où l'histoire de Rome se lit en couches successives, du monde antique au christianisme
+      triomphant, jusqu'à la sculpture de Michel-Ange.
+    </p>
+  </div>
+
+  <div class="stops">
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">1</div>
+        <h3 class="stop-title">Forum romain</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Le Forum romain fut pendant des siècles le centre politique, judiciaire, religieux et symbolique de la ville antique. Ce que l'on parcourt aujourd'hui comme un vaste champ de ruines était autrefois l'espace le plus vivant de Rome, traversé par les processions, les débats, les discours publics, les cérémonies triomphales et les activités administratives.</p>
+        <p>La difficulté du Forum, et aussi sa beauté, tient au fait qu'il faut apprendre à le lire : il ne s'offre pas comme un monument isolé, mais comme un paysage de mémoire où s'accumulent plusieurs siècles d'histoire.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">Le Temple de Saturne</h4>
+        <div class="work-body">
+          Reconnaissable à ses grandes colonnes encore visibles, le Temple de Saturne est l'un des symboles visuels du Forum. Il rappelle l'importance religieuse du site, mais aussi son rôle économique, puisque le trésor public romain y fut conservé.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">L'Arc de Septime Sévère</h4>
+        <div class="work-body">
+          Cet arc triomphal, situé à l'une des extrémités du Forum, commémore les victoires de l'empereur Septime Sévère. Il marque l'entrée du pouvoir impérial dans le paysage civique du Forum et donne une idée de la manière dont Rome célébrait la gloire militaire par l'architecture.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La Curie</h4>
+        <div class="work-body">
+          Siège du Sénat romain, l'un des bâtiments les plus importants pour comprendre le fonctionnement politique de Rome. C'est là que se déroulaient les grandes délibérations de la République puis de l'Empire.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La Basilique de Maxence et Constantin</h4>
+        <div class="work-body">
+          Même en ruine, cette basilique impressionne par son échelle gigantesque. Elle rappelle qu'à Rome, les basiliques n'étaient pas d'abord des édifices religieux, mais de grands espaces civiques, commerciaux et judiciaires.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">2</div>
+        <h3 class="stop-title">Mont Palatin</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Le Mont Palatin est l'un des lieux les plus symboliques de Rome. Selon la tradition, c'est ici que Romulus aurait fondé la ville. Mais le Palatin est aussi et surtout la colline des palais impériaux, celle d'où le pouvoir romain dominait le Forum, le Circus Maximus et, plus largement, la ville entière.</p>
+        <p>Le Palatin offre une expérience différente du Forum : moins dense visuellement, plus étendue, plus paysagère aussi. Les vestiges des résidences impériales, les jardins, les terrasses et les vues panoramiques créent une visite plus silencieuse mais tout aussi essentielle.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">Les vestiges des palais impériaux</h4>
+        <div class="work-body">
+          Les ruines des palais montrent l'ampleur des résidences impériales, qui étaient à la fois des lieux d'habitation, de réception et de gouvernement. On y lit le passage d'une Rome républicaine à une Rome dominée par l'empereur.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Les jardins et les terrasses</h4>
+        <div class="work-body">
+          Le Palatin n'est pas seulement un site de ruines : c'est aussi un lieu de vues, de respiration et de composition paysagère. Les jardins et terrasses permettent de mieux sentir le prestige de la colline, pensée comme un espace de hauteur, de retrait et de domination symbolique.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Les panoramas sur le Forum et le Circus Maximus</h4>
+        <div class="work-body">
+          Ces points de vue sont parmi les plus précieux de la journée. Ils permettent de comprendre concrètement la géographie de la Rome antique et la manière dont les différents espaces de pouvoir se répondaient.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">3</div>
+        <h3 class="stop-title">Forums impériaux (vue)</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Les Forums impériaux prolongent l'histoire du Forum romain en lui donnant une dimension plus monumentale encore. Construits par différents empereurs, ils traduisent la volonté du pouvoir de créer de nouveaux espaces civiques et symboliques, plus vastes, plus ordonnés, plus directement liés à la figure impériale.</p>
+        <p>Les observer depuis un point de vue dégagé est souvent la meilleure manière de les comprendre. On y voit alors non seulement des ruines, mais des axes, des perspectives, une mise en scène du pouvoir à l'échelle urbaine.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">Les grands alignements monumentaux</h4>
+        <div class="work-body">
+          Depuis les belvédères ou les rues en surplomb, on perçoit bien la logique des forums successifs : de grands espaces organisés, encadrés par des bâtiments et pensés comme des lieux de prestige politique.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La colonne de Trajan</h4>
+        <div class="work-body">
+          Même si elle appartient plus spécifiquement au forum de Trajan, sa présence domine visuellement le secteur. Elle constitue l'un des grands symboles du récit impérial sculpté, puisque son décor en spirale raconte les campagnes victorieuses de l'empereur.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">4</div>
+        <h3 class="stop-title">Colisée</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Le Colisée est sans doute le monument antique le plus célèbre de Rome. Construit sous la dynastie flavienne, il incarne la puissance technique, politique et spectaculaire de l'Empire. Sa forme elliptique, son système de circulation, sa capacité d'accueil et son élévation en font un chef-d'œuvre d'ingénierie autant qu'un symbole de domination.</p>
+        <p>Le Colisée fascine parce qu'il concentre plusieurs dimensions à la fois : prouesse architecturale, lieu de spectacle, instrument de contrôle politique, scène de violence et monument de mémoire.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">L'arène</h4>
+        <div class="work-body">
+          Même partiellement reconstruite, l'arène reste le cœur symbolique du monument. C'est là que se déroulaient les combats de gladiateurs, les chasses et les mises en scène spectaculaires. Elle permet de replacer le bâtiment dans sa fonction première : celle d'un théâtre de la puissance.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Les souterrains</h4>
+        <div class="work-body">
+          Lorsqu'ils sont visibles, les souterrains sont passionnants car ils révèlent l'envers du décor. On comprend alors que le Colisée n'était pas seulement une coque monumentale, mais une machine extrêmement sophistiquée, pensée pour faire surgir décors, hommes et animaux au bon moment.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Les gradins et la hiérarchie sociale</h4>
+        <div class="work-body">
+          Le système de gradins matérialisait la hiérarchie de la société romaine. Plus on observait depuis une place élevée, plus on occupait un rang secondaire. Le bâtiment devient ainsi un reflet très concret de l'ordre social romain.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">5</div>
+        <h3 class="stop-title">Capitole</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Le Capitole est l'une des collines les plus prestigieuses de Rome. Haut lieu de la cité antique, il a été transformé à la Renaissance en un ensemble monumental d'une grande élégance, notamment grâce à l'intervention de Michel-Ange. Aujourd'hui encore, il conserve ce rôle de belvédère et de pivot symbolique entre l'Antiquité et la Rome moderne.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">La place du Capitole</h4>
+        <div class="work-body">
+          La place elle-même est une œuvre d'urbanisme. Son ordonnance, ses escaliers, ses façades et son dessin au sol créent un espace parfaitement maîtrisé, où l'héritage antique est reformulé selon les principes de la Renaissance.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La statue équestre de Marc Aurèle</h4>
+        <div class="work-body">
+          La statue visible sur la place est une copie, mais elle rappelle l'importance de l'original antique, longtemps considéré comme l'un des grands témoignages de la sculpture impériale. Sa présence souligne le lien direct entre mémoire antique et mise en scène renaissante.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La vue sur le Forum</h4>
+        <div class="work-body">
+          Depuis les abords du Capitole, la vue sur le Forum est l'une des plus belles de Rome. Elle permet à la fois d'admirer les ruines et de comprendre leur inscription dans le relief de la ville.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">6</div>
+        <h3 class="stop-title">Vittoriano</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Le Vittoriano, immense monument de marbre blanc dédié à Victor-Emmanuel II, tranche fortement avec le reste de Rome par son style monumental et son éclat. Construit pour célébrer l'unité italienne, il représente une autre époque de l'histoire nationale : celle de la construction de l'État moderne.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">L'escalier monumental et la façade</h4>
+        <div class="work-body">
+          L'arrivée face au monument impressionne par son échelle et par la blancheur presque irréelle du marbre. Tout est conçu pour produire un effet de grandeur nationale.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Le Tombeau du Soldat inconnu</h4>
+        <div class="work-body">
+          Ce lieu de mémoire ajoute au monument une dimension solennelle et civique. Il rappelle que le Vittoriano n'est pas seulement un décor monumental, mais aussi un espace de commémoration.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La terrasse panoramique</h4>
+        <div class="work-body">
+          La vue depuis la terrasse est l'un de ses grands intérêts. Elle permet de contempler les toits, les coupoles et les grands axes de Rome sous un angle remarquable.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">7</div>
+        <h3 class="stop-title">Basilique San Clemente</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La basilique San Clemente est l'un des lieux les plus fascinants de Rome parce qu'elle donne à voir, physiquement, la stratification de la ville. L'église actuelle, d'époque médiévale, repose sur une basilique plus ancienne, elle-même construite au-dessus de structures antiques. Descendre dans San Clemente, c'est littéralement remonter le temps.</p>
+      </div>
+
+      <div class="works-label">Œuvres clés</div>
+
+      <div class="work">
+        <h4 class="work-title">Les mosaïques de l'abside</h4>
+        <div class="work-body">
+          Dans l'église supérieure, les mosaïques de l'abside figurent parmi les plus belles de Rome. La grande croix d'où semble jaillir un foisonnement végétal et symbolique traduit une vision triomphante et cosmique du christianisme. L'or, la finesse du dessin et l'organisation de la composition donnent à l'ensemble une grande richesse spirituelle et visuelle.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Les fresques médiévales</h4>
+        <div class="work-body">
+          Les fresques conservées dans certaines parties de l'église permettent de sentir la vie religieuse du lieu sur la longue durée. Elles sont précieuses parce qu'elles montrent une autre sensibilité que celle des grands ensembles baroques du centre de Rome.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Les niveaux inférieurs</h4>
+        <div class="work-body">
+          L'expérience la plus marquante de San Clemente. En descendant, on traverse les siècles : une basilique ancienne, puis des structures romaines plus archaïques encore. Cette progression verticale est presque un résumé de l'histoire de Rome.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">8</div>
+        <h3 class="stop-title">Basilique San Pietro in Vincoli</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La basilique San Pietro in Vincoli est un lieu sobre en apparence, mais essentiel pour une raison majeure : elle abrite le Moïse de Michel-Ange, l'une des sculptures les plus impressionnantes de la Renaissance italienne.</p>
+        <p>Ce qui fait la force de la visite, c'est le contraste entre la relative simplicité de l'espace et l'intensité extraordinaire de la sculpture de Michel-Ange. Rien n'est excessif autour d'elle, ce qui la rend encore plus puissante.</p>
+      </div>
+
+      <div class="works-label">Œuvre clé</div>
+
+      <div class="work">
+        <span class="work-artist">Michel-Ange</span>
+        <h4 class="work-title"><em>Moïse</em></h4>
+        <div class="work-body">
+          Le Moïse, conçu pour le tombeau du pape Jules II, est une sculpture d'une force intérieure exceptionnelle. Le personnage est assis, mais tout en lui semble retenu dans un état de tension maximale : le regard, les épaules, la puissance du torse, l'ampleur de la barbe, la concentration du visage. Michel-Ange donne au marbre une densité psychologique rare. L'œuvre n'exprime pas simplement la force physique : elle suggère une énergie spirituelle, intellectuelle et prophétique presque insupportable. C'est une sculpture qui semble prête à se lever, à parler, à juger.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">9</div>
+        <h3 class="stop-title">Balade dans Monti</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Après une journée dominée par les ruines, les monuments de pouvoir et les grandes églises, Monti offre une autre facette de Rome : plus quotidienne, plus bohème, plus vivante. C'est l'un des quartiers les plus agréables pour marcher sans but précis, regarder les façades, s'arrêter sur une petite place et profiter de l'atmosphère du soir.</p>
+        <p>Monti a gardé quelque chose d'ancien dans son tissu urbain, avec ses ruelles, ses escaliers, ses terrasses et ses contrastes entre simplicité populaire et élégance contemporaine. C'est un très bon endroit pour terminer la journée parce qu'il permet de redescendre en intensité après la monumentalité du parcours antique.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <aside class="practical">
+    <div class="practical-title">Encadré pratique — Jour II</div>
+    <h4>À ne pas manquer</h4>
+    <ul>
+      <li>Les grands repères du Forum romain</li>
+      <li>Les vues depuis le Mont Palatin</li>
+      <li>L'intérieur du Colisée</li>
+      <li>La place du Capitole</li>
+      <li>Les niveaux souterrains de San Clemente</li>
+      <li>Le Moïse de Michel-Ange à San Pietro in Vincoli</li>
+    </ul>
+    <h4>Conseils d'organisation</h4>
+    <ul>
+      <li>Commencer tôt pour profiter du Forum, du Palatin et du Colisée avec une lumière plus douce et moins de fatigue.</li>
+      <li>Prévoir une journée physiquement soutenue : les distances, les ruines et les dénivelés demandent de bonnes chaussures.</li>
+      <li>Garder les églises San Clemente et San Pietro in Vincoli pour un moment où l'on a encore assez d'attention.</li>
+      <li>Finir par Monti est idéal pour relâcher le rythme.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ======================================================= -->
+<!-- JOUR 3                                                   -->
+<!-- ======================================================= -->
+<section class="day" id="jour-3" data-day="3">
+  <div class="day-head">
+    <div class="day-num">Jour III</div>
+    <h2 class="day-title">Églises secrètes &amp; Caravage</h2>
+    <p class="day-subtitle">Chefs-d'œuvre et splendeur baroque au cœur de Rome</p>
+    <p class="day-intro">
+      Cette troisième journée traverse le centre historique de Rome comme un grand parcours
+      d'émerveillement. Elle mène d'église en église, de place en place, entre Antiquité,
+      Renaissance et Baroque. Le fil rouge de la journée est celui des chefs-d'œuvre cachés :
+      une basilique gothique inattendue, un monument antique presque parfait, plusieurs églises
+      abritant des œuvres majeures du Caravage, des illusions baroques spectaculaires, une place
+      parmi les plus célèbres d'Italie, puis un palais-musée où l'on retrouve Raphaël, Caravage
+      et les grands décors du XVII<sup>e</sup> siècle.
+    </p>
+  </div>
+
+  <div class="stops">
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">1</div>
+        <h3 class="stop-title">Santa Maria sopra Minerva</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La basilique Santa Maria sopra Minerva occupe une place singulière à Rome, car elle est l'une des rares grandes églises gothiques de la ville. À l'extérieur, elle peut sembler relativement discrète, mais son intérieur surprend immédiatement par son élancement, ses voûtes et sa lumière.</p>
+        <p>Son nom rappelle la superposition historique propre à Rome : une église chrétienne installée dans un secteur autrefois lié au monde antique. Sur la place, ne pas manquer la statue de l'éléphant supportant un obélisque, œuvre du Bernin.</p>
+      </div>
+
+      <div class="works-label">Œuvres clés</div>
+
+      <div class="work">
+        <span class="work-artist">Michel-Ange</span>
+        <h4 class="work-title"><em>Le Christ portant la croix</em></h4>
+        <div class="work-body">
+          Cette sculpture représente le Christ debout avec une beauté anatomique puissante et une présence à la fois noble et intime. Le corps est traité avec l'idéalisation typique de la Renaissance, mais l'œuvre conserve aussi une émotion particulière, liée au sujet du Christ exposé à la souffrance. Ici, la tension est moins dramatique, plus silencieuse, presque méditative.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Le tombeau de Fra Angelico</h4>
+        <div class="work-body">
+          La présence du tombeau de Fra Angelico fait de cette basilique un lieu important pour l'histoire de l'art chrétien. Elle rappelle le lien profond entre création artistique et spiritualité, et donne à l'église une densité particulière.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">L'architecture gothique</h4>
+        <div class="work-body">
+          Dans cette basilique, l'architecture elle-même est une œuvre. Les arcs, la verticalité et le rythme des espaces produisent une atmosphère très différente du reste de Rome.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">2</div>
+        <h3 class="stop-title">Panthéon</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Le Panthéon est l'un des monuments antiques les plus extraordinaires au monde, à la fois par son état de conservation et par la perfection de sa conception. Temple romain devenu église, il a traversé les siècles sans perdre la force de son architecture.</p>
+        <p>L'expérience du Panthéon repose autant sur le volume que sur la lumière. Tout semble pensé pour produire un sentiment d'équilibre absolu : le cercle, la hauteur, la lumière tombant du ciel, la matière des murs, l'harmonie entre puissance et clarté.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">La coupole et l'oculus</h4>
+        <div class="work-body">
+          La coupole est le chef-d'œuvre du monument. Son oculus central, ouvert sur le ciel, transforme l'espace intérieur en cadrage cosmique. La lumière qui descend par cette ouverture change sans cesse l'atmosphère du lieu.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Le tombeau de Raphaël</h4>
+        <div class="work-body">
+          Le Panthéon abrite le tombeau de Raphaël, ce qui lui donne une dimension supplémentaire. L'un des plus grands artistes de la Renaissance repose ainsi dans l'un des grands chefs-d'œuvre de l'Antiquité, comme si toute l'histoire de l'art italien s'y rejoignait.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">L'unité de l'espace intérieur</h4>
+        <div class="work-body">
+          Au-delà des éléments précis, ce qui marque surtout, c'est la sensation d'unité. Peu de monuments offrent un sentiment aussi pur de perfection spatiale.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">3</div>
+        <h3 class="stop-title">Saint-Louis-des-Français</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La basilique Saint-Louis-des-Français est l'un des lieux les plus précieux de Rome pour les amateurs de peinture, car elle conserve dans la chapelle Contarelli trois tableaux majeurs du Caravage.</p>
+        <p>Ces œuvres sont capitales parce qu'elles montrent la manière dont le Caravage transforme la peinture religieuse : il ne peint pas un sacré lointain et idéalisé, mais des scènes profondément humaines, ancrées dans le réel, habitées par la lumière, le doute, la violence et la grâce.</p>
+      </div>
+
+      <div class="works-label">Œuvres clés</div>
+
+      <div class="work">
+        <span class="work-artist">Caravage</span>
+        <h4 class="work-title"><em>La Vocation de saint Matthieu</em></h4>
+        <div class="work-body">
+          Dans cette toile célèbre, le Christ désigne Matthieu dans une pièce sombre où des hommes sont assis autour d'une table. Toute la scène tient dans le geste du Christ et dans la lumière qui entre obliquement. L'appel divin survient dans un lieu presque ordinaire, au milieu de figures habillées comme des hommes du temps du peintre. Cette proximité rend la scène incroyablement moderne.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Caravage</span>
+        <h4 class="work-title"><em>Le Martyre de saint Matthieu</em></h4>
+        <div class="work-body">
+          Cette toile met en scène la violence du martyre avec une intensité saisissante. Le mouvement des corps, le désordre apparent, la présence de témoins et la brutalité de l'instant créent une scène très physique. Le Caravage ne cherche pas à embellir le drame : il le rend presque présent au spectateur.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Caravage</span>
+        <h4 class="work-title"><em>Saint Matthieu et l'Ange</em></h4>
+        <div class="work-body">
+          Cette œuvre montre une relation plus intérieure entre l'évangéliste et l'inspiration divine. L'ange guide Matthieu, et la scène prend une tonalité plus méditative. Le tableau complète admirablement les deux autres en proposant une autre forme de présence du sacré.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">4</div>
+        <h3 class="stop-title">Sant'Ignazio de Loyola</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La basilique Sant'Ignazio de Loyola est l'un des grands lieux de surprise de Rome. Son intérieur spectaculaire offre une expérience baroque fondée sur l'illusion, la théâtralité et l'élévation du regard. Ici, peinture et architecture se mêlent au point de brouiller volontairement les limites entre réalité et image.</p>
+      </div>
+
+      <div class="works-label">Œuvres clés</div>
+
+      <div class="work">
+        <span class="work-artist">Andrea Pozzo</span>
+        <h4 class="work-title">Le plafond en trompe-l'œil</h4>
+        <div class="work-body">
+          Le grand plafond peint par Andrea Pozzo est l'un des chefs-d'œuvre absolus du trompe-l'œil baroque. La voûte semble s'ouvrir sur un monde céleste, peuplé de figures en élévation, dans une architecture imaginaire qui prolonge celle de l'église. Le spectateur n'est plus face à un plafond, mais à une ouverture visuelle vers l'infini.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La fausse coupole</h4>
+        <div class="work-body">
+          L'un des exploits les plus célèbres de l'église est cette coupole peinte qui donne l'illusion d'un volume réel. Depuis le point d'observation idéal, l'effet est saisissant. Cette œuvre résume à elle seule le génie illusionniste du baroque romain.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">5</div>
+        <h3 class="stop-title">Piazza Navona</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La Piazza Navona est l'une des places les plus théâtrales et les plus élégantes de Rome. Construite sur l'emplacement d'un ancien stade antique, elle a conservé une forme allongée qui la rend immédiatement reconnaissable. À l'époque baroque, elle a été transformée en un immense décor urbain, où architecture, fontaines, façade d'église et animation quotidienne se mêlent avec une rare harmonie.</p>
+      </div>
+
+      <div class="works-label">Œuvres clés</div>
+
+      <div class="work">
+        <span class="work-artist">Gian Lorenzo Bernini</span>
+        <h4 class="work-title">La Fontaine des Quatre-Fleuves</h4>
+        <div class="work-body">
+          L'œuvre majeure de la place. Elle représente quatre grands fleuves du monde alors connu, chacun sous la forme d'une figure monumentale. L'obélisque qui s'élève au-dessus renforce l'effet vertical et triomphal de l'ensemble. La composition est typiquement baroque : mouvement, théâtralité, dialogue entre eau, pierre et espace.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">L'église Sant'Agnese in Agone</h4>
+        <div class="work-body">
+          La façade de cette église participe fortement à l'effet général de la place. Elle introduit une présence architecturale majestueuse qui fait face aux fontaines et renforce le caractère monumental de Piazza Navona.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">L'ambiance urbaine de l'ensemble</h4>
+        <div class="work-body">
+          Ici, l'espace lui-même est une œuvre. Il faut prendre le temps d'observer comment les gens circulent, s'arrêtent, s'installent autour des fontaines. Piazza Navona est un décor vivant.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">6</div>
+        <h3 class="stop-title">Santa Maria della Pace</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La basilique Santa Maria della Pace est l'un de ces lieux que l'on pourrait presque manquer sans savoir qu'ils abritent un trésor. Plus discrète que d'autres grandes églises romaines, elle possède pourtant une grande importance artistique.</p>
+      </div>
+
+      <div class="works-label">Œuvres clés</div>
+
+      <div class="work">
+        <span class="work-artist">Raphaël</span>
+        <h4 class="work-title">Fresques de la chapelle Chigi</h4>
+        <div class="work-body">
+          Les fresques attribuées à Raphaël dans la chapelle Chigi donnent au lieu une valeur exceptionnelle. On y retrouve la grâce, l'équilibre et la clarté propres à l'artiste. Là où le baroque romain cherche souvent la surprise et le mouvement, Raphaël propose un monde plus mesuré, plus calme, mais d'une intensité tout aussi profonde.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Bramante</span>
+        <h4 class="work-title">Le cloître</h4>
+        <div class="work-body">
+          Si le cloître est accessible au moment de la visite, il constitue un complément remarquable. Son architecture exprime une forme de pureté renaissante fondée sur les proportions et la simplicité élégante.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">7</div>
+        <h3 class="stop-title">Fontaine de Trevi</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La Fontaine de Trevi est l'un des monuments les plus célèbres de Rome, mais sa notoriété ne doit pas faire oublier sa qualité artistique. C'est une immense composition baroque où l'architecture du palais se transforme en décor aquatique et sculpté.</p>
+        <p>L'ensemble repose sur une véritable dramaturgie visuelle : le rocher semble surgir du bâti, les figures dominent le bassin, l'eau anime toute la façade. La fontaine n'est pas seulement un lieu à photographier, c'est une mise en scène totale.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">La figure centrale d'Océan</h4>
+        <div class="work-body">
+          La grande figure centrale commande toute la composition. Elle impose une présence théâtrale, presque souveraine, au milieu du mouvement de l'eau et des autres sculptures.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Le dialogue entre architecture et sculpture</h4>
+        <div class="work-body">
+          L'un des aspects les plus remarquables de la fontaine est la manière dont elle transforme une façade en paysage. Le bâtiment n'est plus un simple arrière-plan : il devient le support vivant de la scène.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Le bassin et l'animation de l'eau</h4>
+        <div class="work-body">
+          Le bruit de l'eau, les reflets, le mouvement permanent participent pleinement à l'expérience du lieu.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">8</div>
+        <h3 class="stop-title">Palazzo Barberini</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Le Palazzo Barberini est un palais-musée qui offre une autre expérience de l'art romain : plus calme, plus muséale, mais tout aussi prestigieuse. Son intérêt réside autant dans son architecture que dans les œuvres qu'il abrite. On y retrouve de grands noms comme Raphaël et Caravage, mais aussi l'un des plus importants plafonds baroques de Rome.</p>
+      </div>
+
+      <div class="works-label">Œuvres clés</div>
+
+      <div class="work">
+        <span class="work-artist">Caravage</span>
+        <h4 class="work-title"><em>Judith décapitant Holopherne</em></h4>
+        <div class="work-body">
+          L'une des œuvres les plus saisissantes du Caravage. La scène, violente et tendue, se concentre sur le moment exact de la décapitation. Le contraste entre la jeunesse de Judith, l'effroi de la servante et l'expression du corps d'Holopherne crée un effet dramatique extraordinaire. La lumière découpe la scène avec une précision presque théâtrale.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Raphaël</span>
+        <h4 class="work-title"><em>La Fornarina</em></h4>
+        <div class="work-body">
+          Ce portrait féminin est l'un des plus célèbres de la Renaissance romaine. Il fascine par sa douceur, sa sensualité contenue et le mystère de la figure représentée. Le tableau a aussi une aura particulière parce qu'il touche à l'imaginaire intime de Raphaël.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Pietro da Cortona</span>
+        <h4 class="work-title"><em>Le Triomphe de la Divine Providence</em></h4>
+        <div class="work-body">
+          Le grand plafond peint par Pietro da Cortona est un chef-d'œuvre du décor baroque illusionniste. Il transforme la salle en espace triomphal, où figures, nuées et allégories semblent se déployer au-dessus du spectateur. C'est l'un des grands moments du baroque romain.
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <aside class="practical">
+    <div class="practical-title">Encadré pratique — Jour III</div>
+    <h4>À ne pas manquer</h4>
+    <ul>
+      <li>L'intérieur de Santa Maria sopra Minerva</li>
+      <li>La coupole du Panthéon</li>
+      <li>Les trois Caravage de Saint-Louis-des-Français</li>
+      <li>Le plafond de Sant'Ignazio</li>
+      <li>La Fontaine des Quatre-Fleuves sur Piazza Navona</li>
+      <li>Les œuvres majeures du Palazzo Barberini</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ======================================================= -->
+<!-- JOUR 4                                                   -->
+<!-- ======================================================= -->
+<section class="day" id="jour-4" data-day="4">
+  <div class="day-head">
+    <div class="day-num">Jour IV</div>
+    <h2 class="day-title">Le Vatican</h2>
+    <p class="day-subtitle">Michel-Ange et la grandeur spirituelle de Rome</p>
+    <p class="day-intro">
+      Cette quatrième journée est dominée par l'un des ensembles artistiques et religieux les plus
+      importants du monde. Entre les Musées du Vatican, la Chapelle Sixtine et la Basilique
+      Saint-Pierre, elle concentre certains des sommets absolus de l'art occidental, de l'Antiquité
+      à la Renaissance et au Baroque. Le parcours se prolonge avec le Castel Sant'Angelo, monument
+      de transition entre empire et papauté, avant de se terminer à Trastevere, dans une ambiance
+      beaucoup plus libre, chaleureuse et vivante.
+    </p>
+  </div>
+
+  <div class="stops">
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">1</div>
+        <h3 class="stop-title">Musées du Vatican</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Les Musées du Vatican forment un ensemble immense, à la fois par la taille de leurs collections et par leur importance historique. Ils rassemblent des sculptures antiques, des décors monumentaux, des galeries peintes, des tapisseries, des cartes, des fresques et certains des plus grands chefs-d'œuvre de la Renaissance.</p>
+        <p>L'un des défis du Vatican est de ne pas vouloir tout voir. Le parcours est vaste, souvent très fréquenté, et l'on risque vite la saturation. Il vaut donc mieux se concentrer sur quelques ensembles majeurs et les regarder vraiment.</p>
+      </div>
+
+      <div class="works-label">Œuvres clés</div>
+
+      <div class="work">
+        <h4 class="work-title">Le Laocoon</h4>
+        <div class="work-body">
+          Cette sculpture antique est l'un des grands jalons de l'histoire de l'art occidental. Le groupe représente le prêtre troyen Laocoon et ses fils aux prises avec des serpents, dans une explosion de douleur, de torsion et d'intensité musculaire. La redécouverte de cette œuvre à la Renaissance a profondément marqué les artistes, en particulier Michel-Ange.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">L'Apollon du Belvédère</h4>
+        <div class="work-body">
+          Autre chef-d'œuvre de la sculpture antique, l'Apollon du Belvédère fut longtemps considéré comme un modèle idéal de beauté classique. Moins dramatique que le Laocoon, il exprime une perfection plus calme, plus équilibrée, qui a fasciné des générations d'artistes et de théoriciens.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Raphaël</span>
+        <h4 class="work-title">Les Chambres de Raphaël</h4>
+        <div class="work-body">
+          L'un des sommets de la visite. Ces salles décorées par Raphaël et son atelier transforment les appartements pontificaux en une célébration de la pensée, de la théologie, de la justice et des arts. Le décor n'est pas seulement brillant : il propose une vision du monde ordonnée, harmonieuse, profondément humaniste.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Raphaël</span>
+        <h4 class="work-title"><em>L'École d'Athènes</em></h4>
+        <div class="work-body">
+          Dans la Stanza della Segnatura. Sans doute la fresque la plus célèbre de Raphaël. Elle rassemble les grands philosophes de l'Antiquité dans une architecture idéale et lumineuse. Ce qui frappe, c'est la clarté de la composition, la noblesse des figures et l'équilibre entre intelligence abstraite et présence humaine.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La Galerie des Cartes</h4>
+        <div class="work-body">
+          L'un des passages les plus spectaculaires du parcours. Très longue, somptueusement décorée, elle déploie une vision monumentale du territoire italien tout en offrant un décor de voûte d'une richesse extraordinaire.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">2</div>
+        <h3 class="stop-title">Chapelle Sixtine</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La Chapelle Sixtine est l'aboutissement émotionnel de la visite des Musées du Vatican. Mondialement célèbre, elle reste pourtant difficile à résumer tant sa puissance tient à l'ensemble du décor.</p>
+        <p>Ce qui impressionne le plus, ce n'est pas seulement la renommée des images, mais l'intensité physique du travail de Michel-Ange : des corps innombrables, une énergie inépuisable, une tension spirituelle qui semble envahir tout l'espace.</p>
+      </div>
+
+      <div class="works-label">Œuvres clés</div>
+
+      <div class="work">
+        <span class="work-artist">Michel-Ange</span>
+        <h4 class="work-title">Le plafond</h4>
+        <div class="work-body">
+          Le plafond déploie plusieurs scènes de la Genèse, parmi lesquelles la plus célèbre est évidemment la Création d'Adam. Mais il faut regarder l'ensemble : les prophètes, les sibylles, les ignudi, l'architecture peinte, la manière dont chaque compartiment participe à une vision monumentale.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Michel-Ange</span>
+        <h4 class="work-title"><em>Le Jugement dernier</em></h4>
+        <div class="work-body">
+          Sur le mur de l'autel, <em>Le Jugement dernier</em> offre une vision beaucoup plus tourmentée et dramatique. Les corps montent, tombent, s'affrontent dans un mouvement presque cosmique. L'œuvre marque un changement par rapport à l'idéal plus harmonieux de la Haute Renaissance : ici, tout est intensité, crise, puissance du destin.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Les fresques latérales</h4>
+        <div class="work-body">
+          Bien que souvent moins regardées que Michel-Ange, les fresques des murs latéraux font pleinement partie de l'ensemble. Elles rappellent que la chapelle est un grand programme collectif de la Renaissance italienne.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">3</div>
+        <h3 class="stop-title">Basilique Saint-Pierre</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La Basilique Saint-Pierre est l'un des grands centres spirituels du monde chrétien, mais aussi un sommet artistique et architectural absolu. Par ses dimensions, son histoire et les œuvres qu'elle conserve, elle donne le sentiment d'une grandeur pensée pour dépasser l'échelle humaine.</p>
+        <p>Entrer dans Saint-Pierre, c'est éprouver physiquement la monumentalité de Rome. Coupole, marbres, colonnes, autels, lumière : tout vise à exprimer la continuité entre foi, pouvoir et magnificence artistique.</p>
+      </div>
+
+      <div class="works-label">Œuvres clés</div>
+
+      <div class="work">
+        <span class="work-artist">Michel-Ange</span>
+        <h4 class="work-title"><em>La Pietà</em></h4>
+        <div class="work-body">
+          Située près de l'entrée, cette sculpture de jeunesse est l'une des œuvres les plus célèbres de Michel-Ange. Marie y tient le corps du Christ avec une douceur et une gravité exceptionnelles. Le marbre est travaillé avec une virtuosité remarquable, notamment dans les drapés et dans le contraste entre la jeunesse idéale du visage de Marie et la tragédie du sujet. C'est une œuvre d'une émotion silencieuse, presque irréelle.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Gian Lorenzo Bernini</span>
+        <h4 class="work-title">Le baldaquin</h4>
+        <div class="work-body">
+          Au centre de la basilique, le grand baldaquin du Bernin marque l'emplacement du tombeau de saint Pierre. Avec ses colonnes torsadées, son bronze monumental et son mouvement ascendant, il incarne le génie du Baroque romain.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La coupole</h4>
+        <div class="work-body">
+          Même si elle n'est pas une œuvre isolée au sens strict, la coupole structure toute l'expérience intérieure du lieu. Son élévation donne à la basilique une cohérence majestueuse et produit un effet de verticalité presque écrasant.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">4</div>
+        <h3 class="stop-title">Castel Sant'Angelo</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Le Castel Sant'Angelo est l'un des monuments les plus fascinants de Rome parce qu'il concentre plusieurs vies successives : mausolée impérial, forteresse, refuge papal, prison, résidence et aujourd'hui musée. Sa silhouette ronde et massive sur les bords du Tibre en fait un repère immédiatement reconnaissable.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">L'architecture du mausolée devenu forteresse</h4>
+        <div class="work-body">
+          La structure du monument révèle son origine antique, mais aussi son adaptation progressive aux besoins défensifs et politiques des papes. Cette transformation en fait un excellent résumé de la manière dont Rome réutilise ses propres monuments.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Les espaces intérieurs et les appartements</h4>
+        <div class="work-body">
+          Les espaces aménagés au fil du temps donnent au lieu une dimension plus humaine et plus narrative. On ne visite pas seulement un monument, mais une succession de fonctions et d'ambiances.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La terrasse</h4>
+        <div class="work-body">
+          La terrasse offre une vue splendide sur Rome, sur le Tibre et sur la coupole de Saint-Pierre. C'est l'un des grands plaisirs de la visite, particulièrement en fin de journée.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">5</div>
+        <h3 class="stop-title">Trastevere</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Après la monumentalité du Vatican et la densité des grandes visites, Trastevere offre une conclusion parfaite pour la journée. Ce quartier conserve une identité forte, plus populaire, plus vivante, plus libre que les grands espaces pontificaux. Ses ruelles, ses places, ses façades aux tons chauds et son ambiance du soir en font l'un des secteurs les plus aimés de Rome.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <aside class="practical">
+    <div class="practical-title">Encadré pratique — Jour IV</div>
+    <h4>À ne pas manquer</h4>
+    <ul>
+      <li>Le Laocoon dans les Musées du Vatican</li>
+      <li>L'École d'Athènes de Raphaël</li>
+      <li>La Chapelle Sixtine</li>
+      <li>La Pietà de Michel-Ange</li>
+      <li>Le baldaquin du Bernin</li>
+      <li>La terrasse du Castel Sant'Angelo</li>
+    </ul>
+    <h4>Conseils d'organisation</h4>
+    <ul>
+      <li>Prévoir cette journée comme l'une des plus exigeantes du séjour : foule, contrôle, densité visuelle et fatigue.</li>
+      <li>Aux Musées du Vatican, mieux vaut cibler quelques ensembles majeurs plutôt que vouloir tout voir.</li>
+      <li>Garder un vrai temps pour la Basilique Saint-Pierre, qui mérite mieux qu'un simple passage rapide.</li>
+      <li>Finir à Trastevere est parfait pour relâcher la pression après une journée très monumentale.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ======================================================= -->
+<!-- JOUR 5                                                   -->
+<!-- ======================================================= -->
+<section class="day" id="jour-5" data-day="5">
+  <div class="day-head">
+    <div class="day-num">Jour V</div>
+    <h2 class="day-title">Trastevere &amp; Janicule</h2>
+    <p class="day-subtitle">Mosaïques, fontaines et dernier panorama sur Rome</p>
+    <p class="day-intro">
+      Cette dernière journée est pensée comme une conclusion plus douce, plus sensible et plus
+      libre du séjour. Après les grands sommets antiques, baroques et vaticans, elle invite à
+      découvrir Trastevere plus en profondeur, dans ce qu'il a de plus vivant, de plus populaire
+      et de plus attachant. Entre pont, musée de quartier, basilique aux mosaïques magnifiques,
+      fontaines singulières, architecture de la Renaissance et montée vers les hauteurs du
+      Janicule, cette journée a quelque chose de plus intime.
+    </p>
+  </div>
+
+  <div class="stops">
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">1</div>
+        <h3 class="stop-title">Pont Sisto</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Le Pont Sisto est l'un des plus agréables passages entre le centre historique et Trastevere. Traverser le Tibre par ce pont, c'est déjà entrer dans une autre atmosphère. Le rythme change, la ville s'ouvre différemment, et l'on sent très bien la transition entre les grands axes monumentaux du centre et la vie plus dense, plus quotidienne, du quartier de l'autre rive.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">La vue sur le Tibre</h4>
+        <div class="work-body">
+          Depuis le pont, le fleuve devient un élément central du paysage. Il rappelle que Rome est aussi une ville de circulation, de rives et de passages.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La perspective vers Trastevere</h4>
+        <div class="work-body">
+          Le Pont Sisto permet d'approcher le quartier progressivement. Cette transition visuelle donne beaucoup de charme au début de la journée.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">2</div>
+        <h3 class="stop-title">Museo di Roma in Trastevere</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Le Museo di Roma in Trastevere offre une lecture plus locale et plus sociale de la ville. Moins spectaculaire que les grands musées du centre, il permet de mieux comprendre le quartier, ses habitants, ses traditions et certaines représentations de la vie romaine.</p>
+        <p>Ce musée a une place importante dans une dernière journée parce qu'il rééquilibre le regard. Après les très grands chefs-d'œuvre, il ramène à une échelle plus humaine, plus quotidienne, plus urbaine.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">Les collections liées à la vie romaine</h4>
+        <div class="work-body">
+          L'intérêt du musée réside souvent dans son regard sur Rome elle-même : scènes de vie, traditions, représentations populaires, mémoire du quartier. Il aide à comprendre que la ville ne se résume pas à ses monuments.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Les expositions temporaires</h4>
+        <div class="work-body">
+          Selon la programmation, les expositions temporaires peuvent enrichir fortement la visite. Elles donnent parfois un éclairage photographique, historique ou social très précieux.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">3</div>
+        <h3 class="stop-title">Santa Maria in Trastevere</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La Piazza Santa Maria in Trastevere est l'un des cœurs affectifs de Rome. Très animée, très habitée, elle mêle vie quotidienne, lumière, fontaine et présence monumentale de la basilique.</p>
+        <p>La basilique Santa Maria in Trastevere est l'une des plus anciennes églises de Rome, et l'une des plus belles pour ses mosaïques. Son intérieur, chaleureux et brillant, donne immédiatement une sensation d'ancienneté vivante.</p>
+      </div>
+
+      <div class="works-label">Œuvres clés</div>
+
+      <div class="work">
+        <h4 class="work-title">Les mosaïques de l'abside</h4>
+        <div class="work-body">
+          Les mosaïques de l'abside comptent parmi les plus belles de Rome. Leur fond doré, leur solennité et leur éclat donnent à l'ensemble une présence presque lumineuse. Elles ne relèvent pas seulement du décor : elles transforment tout l'espace intérieur.
+        </div>
+      </div>
+
+      <div class="work">
+        <span class="work-artist">Pietro Cavallini</span>
+        <h4 class="work-title">Les mosaïques</h4>
+        <div class="work-body">
+          Ces mosaïques sont essentielles pour comprendre l'art médiéval romain et son évolution vers davantage de volume, de présence humaine et de sensibilité. Elles constituent un moment très important dans l'histoire de l'image sacrée.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">L'ensemble de la basilique</h4>
+        <div class="work-body">
+          Les colonnes, la lumière, le décor et l'ancienneté du lieu font de l'église entière une œuvre. Elle mérite d'être regardée comme un tout.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">4</div>
+        <h3 class="stop-title">Fontaine della Botte</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La Fontaine della Botte est un détail charmant et typiquement romain du quartier de Trastevere. Dédiée à l'univers du vin, elle rappelle l'identité populaire et festive du quartier.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">La forme en tonneau et le thème du vin</h4>
+        <div class="work-body">
+          La fontaine rend hommage à une culture populaire très enracinée dans le quartier. Son originalité la rend immédiatement mémorable.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">Son insertion dans le tissu urbain</h4>
+        <div class="work-body">
+          La fontaine prend tout son sens dans son environnement de rue, au milieu de la vie quotidienne.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">5</div>
+        <h3 class="stop-title">Tempietto de San Pietro in Montorio</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Le Tempietto de San Pietro in Montorio est l'un des chefs-d'œuvre les plus purs de la Renaissance romaine. Attribué à Bramante, ce petit édifice circulaire a eu une influence immense dans l'histoire de l'architecture, bien au-delà de sa taille modeste.</p>
+        <p>Le lieu frappe par sa perfection proportionnelle. Tout y est mesuré, équilibré, clair. Après les grands effets baroques et les monuments gigantesques vus les jours précédents, le Tempietto offre une autre idée de la grandeur : une grandeur fondée sur l'harmonie, la pureté et l'intelligence de la forme.</p>
+      </div>
+
+      <div class="works-label">Œuvre clé</div>
+
+      <div class="work">
+        <span class="work-artist">Bramante</span>
+        <h4 class="work-title">Le Tempietto</h4>
+        <div class="work-body">
+          Cet édifice circulaire est une synthèse idéale des principes de la Renaissance : référence à l'Antiquité, proportion parfaite, sobriété majestueuse, clarté structurelle. Il montre que l'architecture peut être monumentale sans être immense, et puissante sans être théâtrale. C'est une œuvre à contempler lentement, presque comme une sculpture architecturale.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">6</div>
+        <h3 class="stop-title">Fontaine dell'Acqua Paola</h3>
+      </div>
+      <div class="stop-intro">
+        <p>La Fontaine dell'Acqua Paola, souvent surnommée le <em>Fontanone</em>, est l'un des grands décors monumentaux des hauteurs de Rome. Avec sa large façade, ses colonnes, ses arcs et l'eau qui se déverse abondamment, elle compose un spectacle très différent de celui de la Fontaine de Trevi : moins resserré, plus ouvert, plus panoramique.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">La façade monumentale</h4>
+        <div class="work-body">
+          Elle frappe par son ampleur et par la blancheur de la pierre. L'ensemble est très théâtral, mais dans un cadre plus dégagé que les grands monuments du centre.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">La vue sur Rome</h4>
+        <div class="work-body">
+          L'intérêt du lieu tient aussi à son ouverture sur la ville. On peut y contempler Rome avec une sensation d'espace très agréable.
+        </div>
+      </div>
+    </article>
+
+    <article class="stop">
+      <div class="stop-head">
+        <div class="stop-num">7</div>
+        <h3 class="stop-title">Mont Janicule</h3>
+      </div>
+      <div class="stop-intro">
+        <p>Le Mont Janicule offre l'un des plus beaux panoramas de Rome. Même s'il ne fait pas partie des sept collines antiques, il occupe une place très forte dans l'imaginaire de la ville. C'est un lieu idéal pour terminer un séjour, parce qu'il donne le sentiment de prendre du recul sur tout ce que l'on a vu.</p>
+        <p>Depuis le Janicule, Rome apparaît comme un tissu de coupoles, de toits, de clochers et de masses végétales. Le regard circule librement, et l'on comprend mieux l'unité profonde de la ville : une ville vaste, complexe, mais étonnamment cohérente dans sa silhouette.</p>
+      </div>
+
+      <div class="works-label">Éléments clés</div>
+
+      <div class="work">
+        <h4 class="work-title">Le panorama général</h4>
+        <div class="work-body">
+          C'est évidemment l'essentiel. La vue permet de relire Rome dans son ensemble, après plusieurs jours passés à la parcourir quartier par quartier.
+        </div>
+      </div>
+
+      <div class="work">
+        <h4 class="work-title">L'atmosphère de fin de journée</h4>
+        <div class="work-body">
+          Le Janicule prend une force particulière à la lumière dorée du soir. Il donne à la fin du voyage une tonalité presque contemplative.
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <aside class="practical">
+    <div class="practical-title">Encadré pratique — Jour V</div>
+    <h4>À ne pas manquer</h4>
+    <ul>
+      <li>La traversée du Pont Sisto</li>
+      <li>La basilique Santa Maria in Trastevere</li>
+      <li>Les mosaïques de l'abside</li>
+      <li>Le Tempietto de Bramante</li>
+      <li>La Fontaine dell'Acqua Paola</li>
+      <li>La vue depuis le Mont Janicule</li>
+    </ul>
+  </aside>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  Roma · Cinque Giorni · MMXXVI
+  <span class="mark">— Fin du guide —</span>
+</footer>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="to-top" id="toTop" aria-label="Retour en haut">↑</button>
+
+<!-- ============ JS ============ -->
+<script>
+(function() {
+  'use strict';
+
+  // ---- Back to top ----
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 600) toTop.classList.add('visible');
+    else toTop.classList.remove('visible');
+  }, { passive: true });
+  toTop.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ---- Sticky nav: active day highlighting ----
+  var days = document.querySelectorAll('.day');
+  var navDays = document.querySelectorAll('.nav-day');
+  function setActive() {
+    var offset = window.scrollY + 120;
+    var current = null;
+    days.forEach(function(d) {
+      if (d.offsetTop <= offset) current = d.dataset.day;
+    });
+    navDays.forEach(function(n) {
+      n.classList.toggle('active', n.dataset.day === current);
+    });
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+
+  // ---- In-page search ----
+  var searchInput = document.getElementById('search');
+  var status = document.getElementById('search-status');
+  var stops = document.querySelectorAll('.stop');
+  var daySections = document.querySelectorAll('.day');
+
+  // Save original HTML of every stop so we can restore after clearing highlights
+  var originals = new Map();
+  stops.forEach(function(s) { originals.set(s, s.innerHTML); });
+
+  function normalize(s) {
+    return s.toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function clearHighlights() {
+    stops.forEach(function(s) {
+      s.innerHTML = originals.get(s);
+      s.classList.remove('filtered-out');
+    });
+    daySections.forEach(function(d) { d.classList.remove('filtered-out'); });
+    status.classList.remove('visible');
+    status.textContent = '';
+  }
+
+  function highlightIn(node, pattern) {
+    // Walk text nodes; wrap matches in <mark class="hl">
+    var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n) {
+        if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        // Skip if already inside a mark
+        if (n.parentNode && n.parentNode.tagName === 'MARK') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+    textNodes.forEach(function(tn) {
+      var text = tn.nodeValue;
+      var normText = normalize(text);
+      if (!normText.includes(pattern)) return;
+
+      var frag = document.createDocumentFragment();
+      var lastIdx = 0;
+      var searchFrom = 0;
+      while (true) {
+        var idx = normText.indexOf(pattern, searchFrom);
+        if (idx === -1) break;
+        if (idx > lastIdx) {
+          frag.appendChild(document.createTextNode(text.slice(lastIdx, idx)));
+        }
+        var mark = document.createElement('mark');
+        mark.className = 'hl';
+        mark.textContent = text.slice(idx, idx + pattern.length);
+        frag.appendChild(mark);
+        lastIdx = idx + pattern.length;
+        searchFrom = lastIdx;
+      }
+      if (lastIdx < text.length) {
+        frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+      }
+      tn.parentNode.replaceChild(frag, tn);
+    });
+  }
+
+  var searchTimer;
+  searchInput.addEventListener('input', function() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(runSearch, 120);
+  });
+
+  function runSearch() {
+    var q = searchInput.value.trim();
+    clearHighlights();
+    if (!q) return;
+
+    var pattern = normalize(q);
+    var matched = 0;
+
+    stops.forEach(function(s) {
+      var txt = normalize(s.textContent);
+      if (txt.includes(pattern)) {
+        highlightIn(s, pattern);
+        matched++;
+      } else {
+        s.classList.add('filtered-out');
+      }
+    });
+
+    // Hide day sections that have no visible stops (and no day-head match)
+    daySections.forEach(function(d) {
+      var dayMatch = normalize(d.querySelector('.day-head').textContent).includes(pattern);
+      var hasVisibleStop = d.querySelector('.stop:not(.filtered-out)');
+      if (!dayMatch && !hasVisibleStop) {
+        d.classList.add('filtered-out');
+      } else if (dayMatch) {
+        // If day-head matches, show all stops in it and highlight the head
+        highlightIn(d.querySelector('.day-head'), pattern);
+        d.querySelectorAll('.stop').forEach(function(s) { s.classList.remove('filtered-out'); });
+        matched = Math.max(matched, 1);
+      }
+    });
+
+    status.textContent = matched > 0
+      ? matched + (matched === 1 ? ' résultat' : ' résultats') + ' pour « ' + q + ' »'
+      : 'Aucun résultat pour « ' + q + ' »';
+    status.classList.add('visible');
+  }
+
+  // ESC to clear search
+  searchInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      searchInput.value = '';
+      clearHighlights();
+      searchInput.blur();
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>
